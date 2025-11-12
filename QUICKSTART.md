@@ -1,62 +1,83 @@
 # Wav3Fr3ak3r Quick Start Guide
 
-Get up and running with Wav3Fr3ak3r in 5 minutes!
+Get up and running with Wav3Fr3ak3r in **3 minutes** with our automated setup!
 
 ## Prerequisites
 
+**For WSL/Linux (Recommended):**
+- WSL2 (Ubuntu 20.04+) or Linux
 - Python 3.9+
-- Node.js 18+
-- At least one RF device (WiFi Pineapple, Yard Stick One, Crazy Radio, or Crazy Radio PA)
+- At least one RF device (WiFi Pineapple, Yard Stick One, or Crazy Radio PA)
 
-## Quick Setup
+**For Windows:**
+- Install WSL2: `wsl --install`
+- Install usbipd-win: `winget install dorssel.usbipd-win`
+- Attach USB devices to WSL (see below)
 
-### 1. Backend Setup (2 minutes)
+## 🚀 One-Command Setup (WSL/Linux)
 
 ```bash
-# Navigate to backend
-cd backend
+# Clone and setup
+git clone <repository-url> Wav3Fr3ak3r
+cd Wav3Fr3ak3r
+./setup.sh
+```
 
-# Create and activate virtual environment
-python -m venv venv
-source venv/bin/activate  # Windows: venv\Scripts\activate
+That's it! The setup script will:
+- ✅ Check all dependencies
+- ✅ Create virtual environment
+- ✅ Install Python packages
+- ✅ Check USB device permissions
+- ✅ Detect connected RF devices
+- ✅ Create launcher scripts
 
-# Install dependencies
-pip install -r requirements.txt
+## Start the Backend
 
-# Copy environment file
-cp .env.example .env
-
-# Start backend
-python main.py
+```bash
+./start-backend.sh
 ```
 
 Backend will be running at `http://localhost:8000`
 
-### 2. Frontend Setup (2 minutes)
+**View API Documentation:** http://localhost:8000/docs
+
+## Check Device Status
 
 ```bash
-# Open new terminal
-cd frontend
-
-# Install dependencies
-npm install
-
-# Start development server
-npm run dev
+./check-devices.sh
 ```
 
-Frontend will be running at `http://localhost:5173`
+This shows:
+- Connected USB devices
+- RF device detection status
+- Backend server status
+- API health check
 
-### 3. Add Your First Device (1 minute)
+## USB Device Setup (WSL on Windows)
 
-1. Open browser to `http://localhost:5173`
-2. Click **"Auto-Discover"** button to automatically find connected devices
-3. OR click **"Add Device"** to manually add:
-   - Select device type
-   - Enter device ID (e.g., "pineapple-1")
-   - Add configuration (IP for WiFi Pineapple, serial port for Yard Stick)
-4. Click **"Add Device"**
-5. Click **"Connect"** on your device card
+### Step 1: Bind Devices (PowerShell as Admin)
+
+```powershell
+# List devices
+usbipd list
+
+# Bind your RF devices
+usbipd bind --busid <BUSID>
+```
+
+### Step 2: Attach to WSL
+
+```powershell
+# Attach devices
+usbipd attach --wsl --busid <BUSID>
+```
+
+### Step 3: Verify in WSL
+
+```bash
+lsusb
+# You should see your RF devices listed
+```
 
 ## First Scan
 
@@ -90,7 +111,13 @@ Frontend will be running at `http://localhost:5173`
 ### Backend Management
 ```bash
 # Start backend
-python main.py
+./start-backend.sh
+
+# Stop backend
+./stop-backend.sh
+
+# Check status
+./check-devices.sh
 
 # Check API status
 curl http://localhost:8000/health
@@ -99,8 +126,39 @@ curl http://localhost:8000/health
 open http://localhost:8000/docs
 ```
 
-### Frontend Management
+### Using the API Directly
+
 ```bash
+# Auto-discover USB devices
+curl -X POST http://localhost:8000/api/v1/devices/discover
+
+# List all devices
+curl http://localhost:8000/api/v1/devices/
+
+# Connect to a device
+curl -X POST http://localhost:8000/api/v1/devices/{device_id}/connect
+
+# Start a scan (example: Yard Stick One scanning 433 MHz ISM band)
+curl -X POST "http://localhost:8000/api/v1/scan/{device_id}/start" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "device_id": "yardstick-auto",
+    "start_freq": 433.0,
+    "end_freq": 434.0,
+    "step": 0.1,
+    "dwell_time": 0.1
+  }'
+
+# Get scan results
+curl http://localhost:8000/api/v1/scan/{device_id}/results
+```
+
+### Frontend Management (Optional)
+```bash
+# Install dependencies
+cd frontend
+npm install
+
 # Development mode
 npm run dev
 
