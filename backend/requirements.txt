@@ -1,0 +1,17 @@
+fastapi==0.104.1
+uvicorn[standard]==0.24.0
+websockets==12.0
+pydantic==2.5.0
+pydantic-settings==2.1.0
+python-multipart==0.0.6
+aiofiles==23.2.1
+httpx==0.25.1
+
+# Device Libraries
+pyserial==3.5
+pyusb==1.2.1
+rfcat==1.9.5
+
+# Utilities
+python-dotenv==1.0.0
+loguru==0.7.2
