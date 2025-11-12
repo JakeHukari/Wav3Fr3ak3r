@@ -196,26 +196,17 @@ print_info "Creating launcher scripts..."
 # Create start script
 cat > "$PROJECT_ROOT/start-backend.sh" << 'EOF'
 #!/bin/bash
-# Start Wav3Fr3ak3r backend
+# Start Wav3Fr3ak3r backend (no venv version)
 
-SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-cd "$SCRIPT_DIR/backend"
-
-if [ ! -d "venv" ]; then
-    echo "Virtual environment not found. Run ./setup.sh first"
-    exit 1
-fi
-
-source venv/bin/activate
+cd "$(dirname "${BASH_SOURCE[0]}")/backend"
 
 echo "Starting Wav3Fr3ak3r backend..."
 echo "API docs will be available at: http://localhost:8000/docs"
 echo "Press Ctrl+C to stop"
 echo ""
 
-python main.py
+python3 main.py
 EOF
-
 chmod +x "$PROJECT_ROOT/start-backend.sh"
 print_status "Created start-backend.sh"
 
