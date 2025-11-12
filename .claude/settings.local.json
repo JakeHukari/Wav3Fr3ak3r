@@ -16,7 +16,16 @@
       "Bash(powershell.exe -Command \"Invoke-RestMethod -Uri http://localhost:8000/health\")",
       "Bash(powershell.exe -Command \"Invoke-RestMethod -Uri http://localhost:8000/api/v1/devices/\")",
       "Bash(powershell.exe -Command \"Invoke-RestMethod -Uri http://localhost:8000/api/v1/devices/discover -Method POST\")",
-      "Bash(powershell.exe:*)"
+      "Bash(powershell.exe:*)",
+      "Bash(git -C /mnt/c/Users/Jake/Documents/GitHub/Wav3Fr3ak3r log --oneline)",
+      "Bash(cat:*)",
+      "Bash(node --version:*)",
+      "Bash(sudo apt-get:*)",
+      "Bash(sudo apt-get install:*)",
+      "Bash(./venv/bin/pip install:*)",
+      "Bash(./venv/bin/python:*)",
+      "Bash(/mnt/c/Users/Jake/Documents/GitHub/Wav3Fr3ak3r/backend/venv/bin/python -m pip install:*)",
+      "Bash(/mnt/c/Users/Jake/Documents/GitHub/Wav3Fr3ak3r/backend/venv/bin/python:*)"
     ],
     "deny": [],
     "ask": []

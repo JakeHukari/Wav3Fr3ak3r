@@ -134,7 +134,7 @@ class DeviceManager:
         if not device:
             return False
 
-        return await device.stop_scan(config)
+        return await device.stop_scan()
 
     async def get_scan_results(self, device_id: str):
         """Get scan results from a device"""
