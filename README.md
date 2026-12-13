@@ -4,7 +4,7 @@
 
 A comprehensive security testing framework that provides a unified interface for controlling multiple RF devices from a single, intuitive dashboard. Optimized for WSL/Linux environments for maximum performance and compatibility.
 
-## 🎯 Features
+##  Features
 
 - **Multi-Device Control** - Operate WiFi Pineapple, Yard Stick One, and Crazy Radio devices simultaneously
 - **Real-Time Visualization** - Live signal strength graphs and frequency spectrum analysis
@@ -14,7 +14,7 @@ A comprehensive security testing framework that provides a unified interface for
 - **Powerful API** - RESTful API with auto-generated documentation
 - **WSL-Optimized** - Native Linux drivers, optimal USB performance
 
-## 📡 Supported Devices
+##  Supported Devices
 
 | Device | Frequency Range | Capabilities |
 |--------|----------------|--------------|
@@ -22,7 +22,7 @@ A comprehensive security testing framework that provides a unified interface for
 | **Yard Stick One** | 300-928 MHz | Sub-1GHz Tx/Rx, packet sniffing, replay attacks |
 | **Crazy Radio PA** | 2400-2525 MHz | 2.4GHz Tx/Rx, extended range, drone communication |
 
-## 🚀 Quick Start (WSL/Linux)
+##  Quick Start (WSL/Linux)
 
 ### One-Command Setup
 
@@ -33,12 +33,12 @@ cd Wav3Fr3ak3r
 ```
 
 This automated script will:
-- ✅ Check and install all dependencies
-- ✅ Set up Python virtual environment
-- ✅ Install required libraries
-- ✅ Check USB device permissions
-- ✅ Verify RF device detection
-- ✅ Create launcher scripts
+-  Check and install all dependencies
+-  Set up Python virtual environment
+-  Install required libraries
+-  Check USB device permissions
+-  Verify RF device detection
+-  Create launcher scripts
 
 ### Start the Backend
 
@@ -54,7 +54,7 @@ Access the API at **http://localhost:8000/docs**
 ./check-devices.sh
 ```
 
-## 📋 Prerequisites
+##  Prereq
 
 ### System Requirements
 - **OS**: WSL2 (Ubuntu 20.04+), Linux, or macOS
@@ -80,7 +80,7 @@ sudo usermod -a -G plugdev $USER
 # Logout and login for group changes to take effect
 ```
 
-## 📁 Project Structure
+##  Project Structure
 
 ```
 Wav3Fr3ak3r/
@@ -118,7 +118,7 @@ Wav3Fr3ak3r/
     └── TROUBLESHOOTING.md
 ```
 
-## 🎮 Usage
+##  Usage
 
 ### API Endpoints
 
@@ -211,7 +211,7 @@ For detailed documentation, see:
 - **[docs/DEVICE_IMPLEMENTATIONS.md](docs/DEVICE_IMPLEMENTATIONS.md)** - Device driver details
 - **[docs/TROUBLESHOOTING.md](docs/TROUBLESHOOTING.md)** - Common issues and solutions
 
-## 🐛 Troubleshooting
+##  Troubleshooting
 
 ### USB Device Not Detected
 
@@ -256,7 +256,7 @@ cd rfcat
 sudo python3 setup.py install
 ```
 
-## ⚠️ Security Notice
+##  Security Notice
 
 This tool is designed for **authorized security testing only**.
 
@@ -274,11 +274,11 @@ This tool is designed for **authorized security testing only**.
 
 **The developers are not responsible for misuse of this software.**
 
-## 📄 License
+##  License
 
 This project is licensed for educational and authorized security testing purposes only. See [LICENSE](LICENSE) for details.
 
-## 🤝 Contributing
+##  Contributing
 
 Contributions are welcome! Please:
 1. Fork the repository
@@ -288,7 +288,7 @@ Contributions are welcome! Please:
 
 Ensure all code follows security best practices and includes proper error handling.
 
-## 💬 Support
+##  Support
 
 - **Issues**: [GitHub Issues](https://github.com/yourusername/Wav3Fr3ak3r/issues)
 - **Documentation**: See `docs/` directory
@@ -296,4 +296,4 @@ Ensure all code follows security best practices and includes proper error handli
 
 ---
 
-**Built with ❤️ for the security research community**
+**Built with ❤️ for the security research & opensource community**
