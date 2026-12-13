@@ -18,7 +18,7 @@ Get up and running with Wav3Fr3ak3r in **3 minutes** with our automated setup!
 
 ```bash
 # Clone and setup
-git clone <repository-url> Wav3Fr3ak3r
+git clone https://github.com/JakeHukari/Wav3Fr3ak3r
 cd Wav3Fr3ak3r
 ./setup.sh
 ```
