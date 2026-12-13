@@ -14,7 +14,7 @@ Get up and running with Wav3Fr3ak3r in **3 minutes** with our automated setup!
 - Install usbipd-win: `winget install dorssel.usbipd-win`
 - Attach USB devices to WSL (see below)
 
-## 🚀 One-Command Setup (WSL/Linux)
+## One-Command Setup (WSL/Linux)
 
 ```bash
 # Clone and setup
@@ -24,12 +24,12 @@ cd Wav3Fr3ak3r
 ```
 
 That's it! The setup script will:
-- ✅ Check all dependencies
-- ✅ Create virtual environment
-- ✅ Install Python packages
-- ✅ Check USB device permissions
-- ✅ Detect connected RF devices
-- ✅ Create launcher scripts
+-  Check all dependencies
+-  Create virtual environment
+-  Install Python packages
+-  Check USB device permissions
+-  Detect connected RF devices
+-  Create launcher scripts
 
 ## Start the Backend
 
